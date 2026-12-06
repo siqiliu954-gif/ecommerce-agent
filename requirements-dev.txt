@@ -1,0 +1,5 @@
+# Full application dependencies plus the optional historical LangGraph workflow.
+# Tests use Python's standard-library unittest; no extra test framework is needed.
+-r requirements.txt
+langgraph==1.2.24
+langgraph-checkpoint-sqlite==3.1.3

@@ -48,11 +48,11 @@ flowchart TD
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.setup.txt
+.\.venv\Scripts\python.exe -m pip install pandas==3.1.1 openpyxl==3.1.5 huggingface-hub==2.5.0
 .\.venv\Scripts\python.exe scripts/prepare_project.py --excel "D:\Downloads\Online Retail.xlsx" --download-model
 ```
 
-把示例中的 Excel 路径换成自己的实际路径。Linux/macOS 对应的 Python 路径是 `.venv/bin/python`。
+把示例中的 Excel 路径换成自己的实际路径。Linux/macOS 对应的 Python 路径是 `.venv/bin/python`。此处只在宿主机安装首次准备数据和模型的三个依赖；完整应用依赖由 Docker 从 `requirements.txt` 安装。
 
 脚本创建数据和日志目录、生成 `.env` 模板、构建 SQLite 数据库，并下载固定版本的 BGE 模型。已有数据库和 `.env` 会保留；已有不同 Excel 不会被覆盖。模型下载失败时，可重新执行 `--download-model`。
 
@@ -166,6 +166,7 @@ BGE 的第一条命中表现更好，因此作为默认方案；RRF 保留为实
 | `scripts/ask_data.py` / `query_database.py` | SQL 校验 / 只读执行 |
 | `scripts/vector_retrieval.py` / `hybrid_retrieval.py` | BGE 检索 / RRF 实验 |
 | `knowledge/` | 指标定义、字段与分析规则 |
+| `requirements.txt` / `requirements-dev.txt` | 应用与数据准备依赖 / 开发及可选旧工作流依赖 |
 | `tests/` / `examples/` | 无网络测试 / 公开检索评估样例 |
 | `app.py` / `scripts/workflow_agent.py` | 早期 LangGraph 工作流，对照实现 |
 | `data/` / `models/` / `reports/` | 本地生成，Git 忽略 |

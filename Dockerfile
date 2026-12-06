@@ -9,9 +9,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
     && rm -rf /var/lib/apt/lists/*
-COPY requirements.docker.txt ./
+COPY requirements.txt ./
 RUN python -m pip install --no-cache-dir torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu \
-    && python -m pip install --no-cache-dir -r requirements.docker.txt \
+    && python -m pip install --no-cache-dir -r requirements.txt \
     && python -m pip check
 
 COPY agent_api.py agent_web.py ./

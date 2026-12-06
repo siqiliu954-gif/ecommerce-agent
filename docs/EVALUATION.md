@@ -5,11 +5,13 @@
 使用合成数据和伪模型回复检查状态与边界，无需配置 API Key、下载模型或准备真实数据库：
 
 ```powershell
-python -m pip install -r requirements.test.txt
+python -m pip install openai==3.60.0 python-dotenv==1.2.4 sqlglot==30.35.0 scikit-learn==1.9.1 numpy==2.4.6
 python tests/run_offline.py
 ```
 
 覆盖：会话持久化、长度限制、清空和隔离，来源筛选、网页读取与 URL 限制，SQL 只读、实际进度超时、索引迁移备份、重试次数，证据拦截，回答折叠和启动器子进程清理。
+
+如果已经安装了 `requirements.txt` 或 `requirements-dev.txt`，直接运行测试即可。上面的精简安装命令用于只检查逻辑、不安装嵌入模型运行依赖的环境；不再额外维护测试专用的 requirements 文件。
 
 2026-12-06 公开版整理后运行结果：**55 项离线测试通过**。这里的通过表示规则和状态控制通过检查，不表示模型面对任意问题都会正确回答。
 

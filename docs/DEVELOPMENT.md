@@ -7,7 +7,7 @@
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
-.\.venv\Scripts\python.exe -m pip install -r requirements.docker.txt -r requirements.setup.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe scripts/prepare_project.py --excel "D:\Downloads\Online Retail.xlsx" --download-model
 ```
 
@@ -35,7 +35,7 @@ python -m venv .venv
 如需运行，先在完整本地环境中安装：
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.workflow.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8503
 ```
 

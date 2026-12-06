@@ -31,7 +31,7 @@ def main():
     if destination.exists() and not (ROOT / "data/ecommerce.db").exists():
         for package in ["pandas", "openpyxl"]:
             if importlib.util.find_spec(package) is None:
-                raise SystemExit("Install preparation dependencies: python -m pip install -r requirements.setup.txt")
+                raise SystemExit("Install preparation dependencies: python -m pip install pandas==3.1.1 openpyxl==3.1.5 huggingface-hub==2.5.0")
         subprocess.run([sys.executable, str(ROOT / "scripts/build_database.py")], cwd=ROOT, check=True)
     elif (ROOT / "data/ecommerce.db").exists():
         print("Existing database preserved; no rebuild or index migration performed.")
