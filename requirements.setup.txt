@@ -1,0 +1,4 @@
+# Host-side preparation; runtime dependencies are installed in the Docker image.
+pandas==3.1.1
+openpyxl==3.1.5
+huggingface-hub==2.5.0

@@ -1,0 +1,12 @@
+# Allow only application source into the build context.
+**
+!Dockerfile
+!requirements.docker.txt
+!agent_api.py
+!agent_web.py
+!scripts/
+!scripts/*.py
+!knowledge/
+!knowledge/*.md
+**/__pycache__/
+**/*.pyc

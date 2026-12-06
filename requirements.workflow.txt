@@ -1,0 +1,3 @@
+# Optional historical LangGraph workflow, in addition to runtime requirements.
+langgraph==1.2.24
+langgraph-checkpoint-sqlite==3.1.3

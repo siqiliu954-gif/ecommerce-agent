@@ -1,0 +1,6 @@
+# Minimal dependencies for tests/run_offline.py; no Torch, BGE or API credentials.
+openai==3.60.0
+python-dotenv==1.2.4
+sqlglot==30.35.0
+scikit-learn==1.9.1
+numpy==2.4.6
